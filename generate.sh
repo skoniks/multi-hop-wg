@@ -22,7 +22,13 @@ if [ ! -f "$ENV_FILE" ]; then
   echo "export OUT_HOST='$OUT_HOST'" >> "$ENV_FILE"
   echo "export OUT_PUBLIC='$OUT_PUBLIC'" >> "$ENV_FILE"
   echo "export OUT_PRIVATE='$OUT_PRIVATE'" >> "$ENV_FILE"
+else
+  set -o allexport
+  source "$ENV_FILE"
+  set +o allexport
+fi
 
+if [ ! -d "./configs" ]; then
   mkdir -p "./configs"
   IN='./templates/server-in.conf'
   OUT='./configs/server-in.conf'
@@ -31,10 +37,6 @@ if [ ! -f "$ENV_FILE" ]; then
   OUT='./configs/server-out.conf'
   envsubst < "$IN" > "$OUT"
 else
-  set -o allexport
-  source "$ENV_FILE"
-  set +o allexport
-
   read -r -p "Peer ID [2-255]: " PEER_ID
   export PEER_ID="$(printf '%s' "$PEER_ID" | xargs)"
   export PEER_PRIVATE=$(wg genkey)
