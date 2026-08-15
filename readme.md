@@ -1,4 +1,4 @@
-# Multi-Hop WireGuard
+# Multi-Hop Anmezia WireGuard
 
 This tool generates configs for wireguard with multiple servers (multi-hop). All configs are located in `./configs` dirrectory:
 
@@ -8,7 +8,7 @@ This tool generates configs for wireguard with multiple servers (multi-hop). All
 
 Scheme: `PEER => SERVER_IN => SERVER_OUT => WORLD`
 
-_This tool requires `bash` and `wireguard-tools` to be installed_
+_This tool requires `bash` and `amneziawg-tools` / `wireguard-tools` to be locally installed_
 
 ## Usage on local side:
 
@@ -24,24 +24,25 @@ Install `peer-N.conf` in your wireguard client
 
 ## Usage on server side:
 
-Copy config for specific server from local `./configs/***.conf` to server\`s `/etc/wireguard/wg0.conf`, then
+Copy config for specific server from local `./configs/***.conf` to server\`s `/etc/amnezia/amneziawg/awg0.conf`, then
 
 ```bash
-apt install wireguard -y
-wg-quick up wg0
+add-apt-repository -y ppa:amnezia/ppa
+apt install -y amneziawg
+awg-quick up awg0
 ```
 
 If you added new peer - update `server-in.conf` on listening server and restart wireguard
 
 ```bash
-# > /etc/wireguard/wg0.conf
-wg-quick down wg0
-wg-quick up wg0
+# > /etc/amnezia/amneziawg/awg0.conf
+awg-quick down awg0
+awg-quick up awg0
 ```
 
 If wish to enable wireguard service
 
 ```bash
-systemctl enable wg-quick@wg0
-systemctl start wg-quick@wg0
+systemctl enable awg-quick@awg0
+systemctl start awg-quick@awg0
 ```
